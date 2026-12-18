@@ -57,10 +57,13 @@ CONFIGURAR ANTES DE USAR:
 A autorização tem de ser garantida pelas regras do Firestore, nunca apenas pelo HTML.
 */
 const firebaseConfig = {
-  apiKey: "SUBSTITUIR_PELA_API_KEY",
-  authDomain: "SUBSTITUIR.firebaseapp.com",
-  projectId: "SUBSTITUIR",
-  appId: "SUBSTITUIR"
+  apiKey: "AIzaSyBX6rIzVFdyNObLl9YQaBXXszrXFXahTDI",
+  authDomain: "jogos-no-navegador.firebaseapp.com",
+  projectId: "jogos-no-navegador",
+  storageBucket: "jogos-no-navegador.firebasestorage.app",
+  messagingSenderId: "998716604136",
+  appId: "1:998716604136:web:71b34fc95689172f4e935d",
+  measurementId: "G-8HN7FBR1G1"
 };
 const $ = id => document.getElementById(id);
 const loginBox=$("login"), adminBox=$("admin");
@@ -68,9 +71,9 @@ let auth, db, signIn, signOut, onAuth, collectionRef, addDocument, getDocuments,
 const say=(id,msg)=>$(id).textContent=msg;
 try {
   const [appMod,authMod,storeMod]=await Promise.all([
-    import("https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js"),
-    import("https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js"),
-    import("https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js")
+    import("https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js"),
+    import("https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js"),
+    import("https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js")
   ]);
   const app=appMod.initializeApp(firebaseConfig);
   auth=authMod.getAuth(app); db=storeMod.getFirestore(app);
