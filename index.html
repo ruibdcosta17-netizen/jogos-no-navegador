@@ -13,14 +13,16 @@
 <section id="authScreen" class="auth-screen">
   <div class="auth-card">
     <div class="logo">🎮</div>
-    <h2>Como te chamas?</h2>
-    <p>Escolhe um nome de jogador para entrares na zona de jogos.</p>
-    <form id="nameForm">
-      <label for="playerName">Nome de jogador</label>
-      <input id="playerName" type="text" maxlength="20" autocomplete="nickname" required placeholder="Escreve o teu nome">
-      <button class="btn" type="submit">Entrar nos jogos</button>
+    <h2 id="authTitle">Entrar na tua conta</h2>
+    <p>Usa o teu email e palavra-passe para manteres a tua conta e recuperares o acesso se mudares de dispositivo.</p>
+    <form id="authForm">
+      <label for="playerName">Nome de jogador</label><input id="playerName" type="text" maxlength="20" autocomplete="nickname" placeholder="O teu nome">
+      <label for="email">Email</label><input id="email" type="email" autocomplete="email" required placeholder="O teu email">
+      <label for="password">Palavra-passe</label><input id="password" type="password" minlength="6" autocomplete="current-password" required placeholder="Mínimo de 6 caracteres">
+      <button class="btn" id="authSubmit" type="submit">Entrar</button>
     </form>
-    <div class="notice">Só precisas do teu nome. Não precisas de e-mail nem palavra-passe.</div>
+    <div class="auth-switch"><button class="text-btn" id="switchAuth" type="button">Criar conta</button> · <button class="text-btn" id="resetPassword" type="button">Esqueci-me da palavra-passe</button></div>
+    <div id="authNotice" class="notice" role="status"></div>
   </div>
 </section>
 <div id="app" class="hidden">
@@ -34,13 +36,39 @@
 <div id="count"></div><section id="grid" class="grid"></section><div id="empty" class="empty">Não encontrei resultados. Experimenta outra pesquisa ou categoria.</div></main>
 <footer>Feito para jogar no navegador · Jogos no Navegador © <span id="year"></span><br>Os jogos e serviços são externos e têm as suas próprias regras.</footer>
 </div>
-<script>
-const authScreen=document.getElementById("authScreen"),app=document.getElementById("app");
-const playerNameInput=document.getElementById("playerName");
-const storedPlayerName=localStorage.getItem("jnb-player-name")||"";
-if(storedPlayerName){playerNameInput.value=storedPlayerName;authScreen.classList.add("hidden");app.classList.remove("hidden");document.getElementById("userEmail").textContent="Jogador: "+storedPlayerName;}
-document.getElementById("nameForm").addEventListener("submit",e=>{e.preventDefault();const name=playerNameInput.value.trim();if(!name){return}localStorage.setItem("jnb-player-name",name);document.getElementById("userEmail").textContent="Jogador: "+name;authScreen.classList.add("hidden");app.classList.remove("hidden");render()});
-document.getElementById("logout").addEventListener("click",()=>{localStorage.removeItem("jnb-player-name");app.classList.add("hidden");authScreen.classList.remove("hidden");playerNameInput.value="";playerNameInput.focus()});
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import {getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendPasswordResetEmail,signOut,updateProfile} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import {getFirestore,collection,getDocs} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+const firebaseConfig = {
+ apiKey:"AIzaSyBX6rIzVFdyNObLl9YQaBXXszrXFXahTDI",
+ authDomain:"jogos-no-navegador.firebaseapp.com",
+ projectId:"jogos-no-navegador",
+ storageBucket:"jogos-no-navegador.firebasestorage.app",
+ messagingSenderId:"998716604136",
+ appId:"1:998716604136:web:71b34fc95689172f4e935d",
+ measurementId:"G-8HN7FBR1G1"
+};
+const appFirebase=initializeApp(firebaseConfig),auth=getAuth(appFirebase),db=getFirestore(appFirebase);
+const authScreen=document.getElementById("authScreen"),app=document.getElementById("app"),nameInput=document.getElementById("playerName"),notice=document.getElementById("authNotice");
+let creating=false,extraGames=[];
+const say=m=>notice.textContent=m;
+function mode(){document.getElementById("authTitle").textContent=creating?"Criar conta":"Entrar na tua conta";document.getElementById("authSubmit").textContent=creating?"Criar conta":"Entrar";document.getElementById("switchAuth").textContent=creating?"Já tenho conta":"Criar conta";nameInput.required=creating;document.getElementById("password").autocomplete=creating?"new-password":"current-password"}
+document.getElementById("switchAuth").onclick=()=>{creating=!creating;say("");mode()};
+document.getElementById("authForm").addEventListener("submit",async ev=>{
+ ev.preventDefault();say("");
+ const email=document.getElementById("email").value.trim(),password=document.getElementById("password").value,name=nameInput.value.trim();
+ try{if(creating){if(!name){say("Escreve o teu nome de jogador.");return}const cred=await createUserWithEmailAndPassword(auth,email,password);await updateProfile(cred.user,{displayName:name})}else await signInWithEmailAndPassword(auth,email,password)}
+ catch(err){const m={"auth/email-already-in-use":"Este email já tem uma conta.","auth/invalid-email":"O email não é válido.","auth/weak-password":"A palavra-passe deve ter pelo menos 6 caracteres.","auth/invalid-credential":"Email ou palavra-passe incorretos.","auth/too-many-requests":"Muitas tentativas. Tenta novamente mais tarde."};say(m[err.code]||"Não foi possível entrar. Verifica os dados e tenta novamente.")}
+});
+document.getElementById("resetPassword").onclick=async()=>{const email=document.getElementById("email").value.trim();if(!email){say("Escreve primeiro o teu email.");return}try{await sendPasswordResetEmail(auth,email);say("Se existir uma conta com esse email, receberás um email de recuperação.")}catch{say("Não foi possível enviar o email. Confirma o endereço.")}};
+document.getElementById("logout").onclick=()=>signOut(auth);
+onAuthStateChanged(auth,async user=>{
+ if(!user){app.classList.add("hidden");authScreen.classList.remove("hidden");return}
+ authScreen.classList.add("hidden");app.classList.remove("hidden");document.getElementById("userEmail").textContent="Jogador: "+(user.displayName||user.email||"");
+ try{const snap=await getDocs(collection(db,"games"));extraGames=snap.docs.map(d=>d.data());}catch(err){console.error(err);extraGames=[]}
+ render();
+});
 const games=[
 {name:"Poddleball",url:"https://poddleball.com/",cat:"Desporto",icon:"🏸",desc:"Um jogo de pickleball que pode usar o telemóvel como comando."},
 {name:"Krunker",url:"https://krunker.io/?game=FRA:8xqy3",cat:"Multijogador",icon:"🎯",desc:"Um jogo de ação multijogador diretamente no navegador."},
@@ -77,8 +105,15 @@ const games=[
 ];
 let filter="Todos",saved=[];try{saved=JSON.parse(localStorage.getItem("jnb-favs")||"[]")}catch(e){}
 const grid=document.getElementById("grid"),search=document.getElementById("search"),empty=document.getElementById("empty"),count=document.getElementById("count");
-function render(){const q=search.value.trim().toLowerCase();const shown=games.filter(g=>(filter==="Todos"||(filter==="Favoritos"?saved.includes(g.name):g.cat===filter))&&(g.name+" "+g.cat+" "+g.desc).toLowerCase().includes(q));grid.innerHTML=shown.map(g=>{const isSaved=saved.includes(g.name);return '<article class="card"><div class="art">'+g.icon+'</div><div class="cardbody"><div class="meta">'+g.cat+'</div><h3>'+g.name+'</h3><p>'+g.desc+'</p><div class="actions"><a class="play" href="'+g.url+'" target="_blank" rel="noopener noreferrer">JOGAR / ABRIR ↗</a><button class="fav '+(isSaved?'saved':'')+'" data-fav="'+g.name+'" aria-label="Alternar favorito">'+(isSaved?'♥':'♡')+'</button></div></div></article>'}).join("");empty.style.display=shown.length?"none":"block";count.textContent=shown.length+" "+(shown.length===1?"experiência":"experiências");grid.querySelectorAll("[data-fav]").forEach(b=>b.addEventListener("click",()=>{const n=b.getAttribute("data-fav");saved=saved.includes(n)?saved.filter(x=>x!==n):saved.concat([n]);try{localStorage.setItem("jnb-favs",JSON.stringify(saved))}catch(e){}render()}))}
-search.addEventListener("input",render);document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{filter=b.dataset.filter;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));render()}));document.getElementById("year").textContent=new Date().getFullYear();
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function render(){
+ const all=games.concat(extraGames.filter(g=>g&&g.name&&g.url).map(g=>({name:g.name,url:g.url,cat:g.category||g.cat||"Outros",icon:g.icon||"🎮",desc:g.description||""})));
+ const q=search.value.trim().toLowerCase(),shown=all.filter(g=>(filter==="Todos"||(filter==="Favoritos"?saved.includes(g.name):g.cat===filter))&&(g.name+" "+g.cat+" "+g.desc).toLowerCase().includes(q));
+ grid.innerHTML=shown.map(g=>{const fav=saved.includes(g.name);return '<article class="card"><div class="art">'+esc(g.icon)+'</div><div class="cardbody"><div class="meta">'+esc(g.cat)+'</div><h3>'+esc(g.name)+'</h3><p>'+esc(g.desc)+'</p><div class="actions"><a class="play" href="'+esc(g.url)+'" target="_blank" rel="noopener noreferrer">JOGAR / ABRIR ↗</a><button class="fav '+(fav?'saved':'')+'" data-fav="'+esc(g.name)+'" aria-label="Alternar favorito">'+(fav?'♥':'♡')+'</button></div></div></article>'}).join("");
+ empty.style.display=shown.length?"none":"block";count.textContent=shown.length+" "+(shown.length===1?"experiência":"experiências");
+ grid.querySelectorAll("[data-fav]").forEach(b=>b.onclick=()=>{const n=b.getAttribute("data-fav");saved=saved.includes(n)?saved.filter(x=>x!==n):saved.concat(n);try{localStorage.setItem("jnb-favs",JSON.stringify(saved))}catch(e){}render()});
+}
+search.addEventListener("input",render);document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{filter=b.dataset.filter;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));render()}));document.getElementById("year").textContent=new Date().getFullYear();mode();
 </script>
 </body>
 </html>
