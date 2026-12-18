@@ -5,7 +5,7 @@
 <title>Jogos no Navegador</title>
 <style>
 :root{--red:#ff304f;--bg:#08080c;--panel:#15151d;--muted:#aaaab8;--line:#30303b}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#32121b,var(--bg) 48%);color:#f7f7fb;font-family:system-ui,Arial,sans-serif;min-height:100vh}button,input{font:inherit}header{padding:20px 5vw;border-bottom:1px solid var(--line);background:#08080ce8}.top,main{max-width:1150px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:12px}.logo{font-size:25px;background:linear-gradient(135deg,#ff304f,#9e0e2b);border-radius:13px;padding:10px}.brand h1{font-size:clamp(22px,3vw,30px);margin:0}.brand h1 span{color:var(--red)}.brand p{color:var(--muted);margin:3px 0 0;font-size:13px}.account{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.account span{color:var(--muted);font-size:13px}.btn,.filter,.play,.fav{cursor:pointer;font-weight:800;border:0;border-radius:10px}.btn{background:var(--red);color:white;padding:11px 15px}.btn.secondary{background:#292932;border:1px solid #444;color:white}.search{width:min(100%,320px);padding:13px;background:#15151d;border:1px solid #3a3a47;border-radius:12px;color:white}.search:focus,input:focus{outline:2px solid var(--red)}main{padding:30px 5vw 55px}.hero{margin-bottom:23px}.eyebrow,.meta{color:var(--red);font-weight:800;text-transform:uppercase;letter-spacing:1.5px;font-size:11px}.hero h2{font-size:clamp(30px,5vw,44px);margin:8px 0}.hero h2 span{color:var(--red)}.hero p{color:var(--muted);line-height:1.6;max-width:620px}.filters{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0}.filter{padding:9px 13px;border:1px solid var(--line);background:#15151d;color:white}.filter.active,.filter:hover{background:var(--red);border-color:var(--red)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:16px}.card{background:linear-gradient(145deg,#191922,#101015);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:.2s}.card:hover{transform:translateY(-4px);border-color:#963345}.art{height:95px;display:grid;place-items:center;font-size:48px;background:radial-gradient(circle at center,#64202f,#1b1118 70%)}.cardbody{padding:15px;display:flex;flex-direction:column;flex:1}.card h3{margin:8px 0}.card p{font-size:13px;line-height:1.5;color:var(--muted);flex:1}.actions{display:flex;gap:8px}.play{display:block;padding:11px;background:var(--red);color:white;text-decoration:none;text-align:center;flex:1}.fav{padding:11px;background:#292932;color:#fff;font-size:18px}.fav.saved{color:#ff657c}#count{font-size:12px;color:var(--muted);margin-bottom:12px}.empty{display:none;padding:30px;text-align:center;color:var(--muted);border:1px dashed #444;border-radius:15px}footer{text-align:center;padding:24px;color:var(--muted);border-top:1px solid var(--line);font-size:12px}
-.auth-screen{min-height:100vh;display:grid;place-items:center;padding:24px}.auth-card{width:min(100%,440px);background:#14141c;border:1px solid #38303a;border-radius:22px;padding:28px;box-shadow:0 25px 80px #0008}.auth-card .logo{display:inline-block}.auth-card h2{margin:16px 0 6px;font-size:28px}.auth-card p{color:var(--muted);font-size:14px;line-height:1.5}.auth-card label{display:block;font-size:13px;font-weight:700;margin:14px 0 6px}.auth-card input{width:100%;padding:13px;background:#09090e;border:1px solid #41414d;border-radius:10px;color:white}.auth-card .btn{width:100%;margin-top:14px}.auth-switch{text-align:center;margin-top:16px}.text-btn{background:none;border:0;color:#ff7589;text-decoration:underline;cursor:pointer;padding:5px}.notice{font-size:13px;color:#ffd0d8;min-height:20px;margin-top:12px}.hidden{display:none!important}
+.auth-screen{min-height:100vh;display:grid;place-items:center;padding:24px}.auth-card{width:min(100%,440px);background:#14141c;border:1px solid #38303a;border-radius:22px;padding:28px;box-shadow:0 25px 80px #0008}.auth-card .logo{display:inline-block}.auth-card h2{margin:16px 0 6px;font-size:28px}.auth-card p{color:var(--muted);font-size:14px;line-height:1.5}.auth-card label{display:block;font-size:13px;font-weight:700;margin:14px 0 6px}.auth-card input{width:100%;padding:13px;background:#09090e;border:1px solid #41414d;border-radius:10px;color:white}.auth-card .btn{width:100%;margin-top:14px}.auth-switch{text-align:center;margin-top:16px}.text-btn{background:none;border:0;color:#ff7589;text-decoration:underline;cursor:pointer;padding:5px}.notice{font-size:13px;color:#ffd0d8;min-height:20px;margin-top:12px}.hidden{display:none!important}.admin-panel{margin:0 0 24px;padding:20px;background:#171720;border:1px solid #713041;border-radius:16px}.admin-panel h3{margin-top:0}.admin-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}.admin-fields input{width:100%;padding:11px;background:#09090e;border:1px solid #41414d;border-radius:9px;color:white}.admin-list{margin-top:14px}.admin-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px;border-bottom:1px solid var(--line);font-size:13px}
 @media(max-width:600px){.search{width:100%}.account{width:100%;justify-content:space-between}.auth-card{padding:22px}}
 </style>
 </head>
@@ -28,10 +28,25 @@
 <div id="app" class="hidden">
 <header><div class="top">
   <div class="brand"><div class="logo">🎮</div><div><h1>Jogos <span>no navegador</span></h1><p>Abre, joga e diverte-te — sem instalar nada.</p></div></div>
-  <div class="account"><span id="userEmail"></span><button id="logout" class="btn secondary" type="button">Terminar sessão</button></div>
+  <div class="account"><span id="userEmail"></span><button id="adminToggle" class="btn hidden" type="button">👑 Painel do dono</button><button id="logout" class="btn secondary" type="button">Terminar sessão</button></div>
   <input id="search" class="search" type="search" placeholder="🔎 Procurar jogos e sites..." aria-label="Procurar">
 </div></header>
-<main><section class="hero"><div class="eyebrow">A tua zona de jogo</div><h2>Escolhe. Clica. <span>Joga.</span></h2><p>Uma coleção de jogos e experiências para abrir diretamente no navegador. Pesquisa, filtra por categoria e guarda os teus favoritos.</p></section>
+<main>
+<section id="adminPanel" class="admin-panel hidden">
+  <h3>👑 Painel do dono</h3>
+  <p>Esta área só aparece para a conta de administrador.</p>
+  <div class="admin-fields">
+    <input id="adminGameName" placeholder="Nome do jogo">
+    <input id="adminGameCategory" placeholder="Categoria (ex.: Arcada)">
+    <input id="adminGameUrl" type="url" placeholder="Link https://...">
+    <input id="adminGameIcon" maxlength="8" placeholder="Ícone 🎮">
+  </div>
+  <input id="adminGameDescription" style="width:100%;margin-top:10px;padding:11px;background:#09090e;border:1px solid #41414d;border-radius:9px;color:white" placeholder="Descrição curta">
+  <button id="adminAddGame" class="btn" type="button" style="margin-top:10px">Adicionar jogo</button>
+  <div id="adminStatus" class="notice" role="status" style="margin-top:10px"></div>
+  <div id="adminGamesList" class="admin-list"></div>
+</section>
+<section class="hero"><div class="eyebrow">A tua zona de jogo</div><h2>Escolhe. Clica. <span>Joga.</span></h2><p>Uma coleção de jogos e experiências para abrir diretamente no navegador. Pesquisa, filtra por categoria e guarda os teus favoritos.</p></section>
 <nav class="filters"><button class="filter active" data-filter="Todos">Todos</button><button class="filter" data-filter="Arcada">Arcada</button><button class="filter" data-filter="Desporto">Desporto</button><button class="filter" data-filter="Condução">Condução</button><button class="filter" data-filter="Construção">Construção</button><button class="filter" data-filter="Clássicos">Clássicos</button><button class="filter" data-filter="Multijogador">Multijogador</button><button class="filter" data-filter="IO">IO</button><button class="filter" data-filter="Corridas">Corridas</button><button class="filter" data-filter="Puzzle">Puzzle</button><button class="filter" data-filter="Estratégia">Estratégia</button><button class="filter" data-filter="Favoritos">♥ Favoritos</button></nav>
 <div id="count"></div><section id="grid" class="grid"></section><div id="empty" class="empty">Não encontrei resultados. Experimenta outra pesquisa ou categoria.</div></main>
 <footer>Feito para jogar no navegador · Jogos no Navegador © <span id="year"></span><br>Os jogos e serviços são externos e têm as suas próprias regras.</footer>
@@ -39,7 +54,7 @@
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 import {getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendPasswordResetEmail,signOut,updateProfile} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-import {getFirestore,collection,getDocs} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+import {getFirestore,collection,getDocs,addDoc,doc,getDoc,deleteDoc} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 const firebaseConfig = {
  apiKey:"AIzaSyBX6rIzVFdyNObLl9YQaBXXszrXFXahTDI",
  authDomain:"jogos-no-navegador.firebaseapp.com",
@@ -66,9 +81,27 @@ document.getElementById("logout").onclick=()=>signOut(auth);
 onAuthStateChanged(auth,async user=>{
  if(!user){app.classList.add("hidden");authScreen.classList.remove("hidden");return}
  authScreen.classList.add("hidden");app.classList.remove("hidden");document.getElementById("userEmail").textContent="Jogador: "+(user.displayName||user.email||"");
- try{const snap=await getDocs(collection(db,"games"));extraGames=snap.docs.map(d=>d.data());}catch(err){console.error(err);extraGames=[]}
+ try{const snap=await getDocs(collection(db,"games"));extraGames=snap.docs.map(d=>({...d.data(),docId:d.id,source:"firestore"}));}catch(err){console.error(err);extraGames=[]}
+ let admin=false;
+ try{const a=await getDoc(doc(db,"admins",user.uid));admin=a.exists()&&a.data().enabled===true;}catch(err){console.error(err)}
+ document.getElementById("adminToggle").classList.toggle("hidden",!admin);
+ if(admin){document.getElementById("adminToggle").onclick=()=>document.getElementById("adminPanel").classList.toggle("hidden");await refreshAdminGames();}
+ else document.getElementById("adminPanel").classList.add("hidden");
  render();
 });
+async function refreshAdminGames(){
+ const list=document.getElementById("adminGamesList");list.replaceChildren();
+ try{const snap=await getDocs(collection(db,"games"));if(snap.empty){list.textContent="Ainda não há jogos adicionados pelo painel.";return;}
+ snap.forEach(entry=>{const d=entry.data(),row=document.createElement("div"),label=document.createElement("span"),del=document.createElement("button");row.className="admin-row";label.textContent=(d.icon||"🎮")+" "+(d.name||"Jogo");del.className="btn secondary";del.textContent="Remover";del.onclick=async()=>{if(confirm("Queres remover "+(d.name||"este jogo")+"?")){try{await deleteDoc(doc(db,"games",entry.id));document.getElementById("adminStatus").textContent="Jogo removido.";extraGames=extraGames.filter(g=>g.docId!==entry.id);await refreshAdminGames();render();}catch(e){document.getElementById("adminStatus").textContent="Não foi possível remover. Verifica as regras do Firestore.";}}};row.append(label,del);list.append(row);});
+ }catch(e){list.textContent="Não foi possível carregar os jogos. Verifica as regras do Firestore.";}
+}
+document.getElementById("adminAddGame").onclick=async()=>{
+ const name=document.getElementById("adminGameName").value.trim(),category=document.getElementById("adminGameCategory").value.trim(),url=document.getElementById("adminGameUrl").value.trim(),icon=document.getElementById("adminGameIcon").value.trim()||"🎮",description=document.getElementById("adminGameDescription").value.trim(),status=document.getElementById("adminStatus");
+ if(!name||!category||!url){status.textContent="Preenche o nome, a categoria e o link.";return;}
+ try{const parsed=new URL(url);if(!["http:","https:"].includes(parsed.protocol))throw new Error("URL inválido");
+ const ref=await addDoc(collection(db,"games"),{name,category,url,icon,description});extraGames.push({name,category,cat:category,url,icon,desc:description,description,docId:ref.id,source:"firestore"});["adminGameName","adminGameCategory","adminGameUrl","adminGameIcon","adminGameDescription"].forEach(id=>document.getElementById(id).value="");status.textContent="Jogo adicionado com sucesso!";await refreshAdminGames();render();
+ }catch(e){console.error(e);status.textContent="Não foi possível adicionar. Confirma o link e as regras do Firestore.";}
+};
 const games=[
 {name:"Poddleball",url:"https://poddleball.com/",cat:"Desporto",icon:"🏸",desc:"Um jogo de pickleball que pode usar o telemóvel como comando."},
 {name:"Krunker",url:"https://krunker.io/?game=FRA:8xqy3",cat:"Multijogador",icon:"🎯",desc:"Um jogo de ação multijogador diretamente no navegador."},
